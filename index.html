@@ -22,12 +22,12 @@
     --paper:#F5F2EA;
     --paper-dim:#EAE5D6;
     --forest:#3B7A57;
-    --urban:#A83232;
-    --water:#1F5673;
-    --sand:#E4D5AC;
+    --urban:#1A1A1A;
+    --water:#255C43;
+    --sand:#BFD8B8;
     --mangue:#1B4332;
     --light-green:#7FBF9E;
-    --pastagem:#C9B87C;
+    --pastagem:#7C9A4F;
     --line: rgba(22,35,42,0.35);
     --line-soft: rgba(22,35,42,0.16);
   }
@@ -36,7 +36,11 @@
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:var(--paper);
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%233B7A57' stroke-width='1' stroke-opacity='0.14'%3E%3Cpath d='M40,120 C80,60 180,40 240,90 C300,140 290,220 230,250 C170,280 90,260 60,200 C40,160 20,150 40,120 Z'/%3E%3Cpath d='M20,130 C70,50 200,20 270,80 C330,140 320,240 240,280 C160,320 60,290 20,220 C-10,160 -10,170 20,130 Z'/%3E%3Cpath d='M60,110 C90,80 160,70 200,100 C240,130 235,180 200,200 C165,220 110,210 85,180 C65,155 45,135 60,110 Z'/%3E%3Cpath d='M250,250 C270,230 310,230 330,255 C350,280 345,310 320,325 C295,340 265,330 255,305 C248,288 235,268 250,250 Z'/%3E%3Cpath d='M240,240 C265,215 320,210 345,240 C370,270 365,310 335,330 C305,350 260,340 245,305 C235,282 218,262 240,240 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat;
+    background-size:420px 420px;
+    background-attachment:fixed;
     color:var(--ink);
     font-family:'IBM Plex Sans', sans-serif;
     -webkit-font-smoothing:antialiased;
@@ -156,6 +160,7 @@
     padding:13px 22px;
     text-decoration:none;
     border:1.5px solid var(--ink);
+    border-radius:999px;
     color:var(--ink);
     display:inline-flex;
     align-items:center;
@@ -174,8 +179,8 @@
     box-shadow:0 4px 0 rgba(22,35,42,0.18);
   }
   .btn-primary:hover{
-    background:#8f2b2b;
-    border-color:#8f2b2b;
+    background:var(--forest);
+    border-color:var(--forest);
     transform:translateY(-1px);
   }
 
@@ -267,6 +272,7 @@
     color:var(--ink);
     text-decoration:none;
     border:1px solid var(--ink);
+    border-radius:999px;
     padding:8px 14px;
     transition:background .15s ease, color .15s ease;
   }
@@ -401,7 +407,7 @@
     font-weight:600;
     padding:12px 20px;
     text-decoration:none;
-    border-radius:6px;
+    border-radius:999px;
     margin-top:6px;
     margin-bottom:16px;
     transition:background .15s ease, transform .15s ease;
@@ -437,6 +443,7 @@
   .field input, .field textarea{
     width:100%;
     border:1px solid var(--line);
+    border-radius:10px;
     background:transparent;
     padding:11px 12px;
     font-family:'IBM Plex Sans', sans-serif;
@@ -456,6 +463,7 @@
     background:var(--ink);
     color:var(--paper);
     border:1.5px solid var(--ink);
+    border-radius:999px;
     cursor:pointer;
     transition:background .15s ease;
   }
