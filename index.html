@@ -241,6 +241,7 @@
     transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
     position:relative;
   }
+  .legend-card--wide{grid-column:1 / -1;}
   .legend-card:hover{
     background:#fff;
     transform:translateY(-5px);
@@ -349,7 +350,7 @@
     display:block;
   }
   @media (max-width:640px){
-    .project-media iframe{height:400px;}
+    .project-media iframe{height:480px;}
   }
   .project-body{
     padding:20px 24px 24px;
@@ -666,6 +667,15 @@
       </div>
       <div class="legend-card reveal">
         <div class="head">
+          <span class="icon" style="--icon-color:var(--forest)">
+            <svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M13 7l4 4"/><path d="M6 14l2 2"/><path d="M9 11l2 2"/></svg>
+          </span>
+          <h3>Mapas Técnicos</h3>
+        </div>
+        <p>Mapas técnicos para estudos, relatórios e licenciamento ambiental: áreas de influência, restrições legais, APPs, unidades de conservação e outras camadas de apoio à decisão, seguindo padrões cartográficos profissionais.</p>
+      </div>
+      <div class="legend-card reveal">
+        <div class="head">
           <span class="icon" style="--icon-color:var(--sand)">
             <svg viewBox="0 0 24 24"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
           </span>
@@ -677,13 +687,13 @@
       <div class="legend-card reveal">
         <div class="head">
           <span class="icon" style="--icon-color:var(--mangue)">
-            <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"/><path d="M12 18v4"/></svg>
           </span>
-          <h3>Treinamentos</h3>
+          <h3>Criação de Plugins para QGIS</h3>
         </div>
-        <p> Aulas para aprender a usar as principais ferramentas de Geoprocessamento, criar Scripts de Automação e produzir Mapas Profissionais utilizando QGIS, Python e Inteligência Artificial!<p>
+        <p>Desenvolvimento de plugins personalizados para QGIS, feitos sob medida para demandas específicas: automatização de rotinas, padronização de mapas e layouts, processamentos recorrentes e ferramentas próprias para o fluxo de trabalho da sua equipe.</p>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card legend-card--wide reveal">
         <div class="head">
           <span class="icon" style="--icon-color:var(--pastagem)">
             <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="M8 11h8M8 15h5"/></svg>
@@ -836,6 +846,33 @@
 </footer>
 
 <a href="#top" class="back-to-top" aria-label="Voltar ao topo">↑</a>
+
+<script>
+  /* Mobile: reduz a legenda do mapa interativo (iframe do mesmo domínio) */
+  (function(){
+    var frame = document.querySelector('#projeto-interativo iframe');
+    if(!frame) return;
+    var css = '@media (max-width:640px){' +
+      '.legend,.info.legend,#legend,.legenda,[class*="legend"],[id*="legend"]{' +
+        'font-size:10px !important;line-height:1.25 !important;padding:5px 7px !important;' +
+        'max-width:46vw !important;max-height:34vh !important;overflow:auto !important;}' +
+      '.legend i,[class*="legend"] i{width:11px !important;height:11px !important;}' +
+      '[class*="legend"] h1,[class*="legend"] h2,[class*="legend"] h3,[class*="legend"] h4,[class*="legend"] strong{font-size:11px !important;margin:0 0 4px !important;}' +
+    '}';
+    function inject(){
+      try{
+        var doc = frame.contentDocument;
+        if(!doc || !doc.head || doc.getElementById('mobile-legend-fix')) return;
+        var st = doc.createElement('style');
+        st.id = 'mobile-legend-fix';
+        st.textContent = css;
+        doc.head.appendChild(st);
+      }catch(e){}
+    }
+    frame.addEventListener('load', inject);
+    inject();
+  })();
+</script>
 
 <script>
   (function(){
