@@ -121,14 +121,14 @@
     flex-direction:column;
   }
   .hero-logo{
-    height:220px;
+    height:260px;
     width:auto;
     object-fit:contain;
     border-radius:14px;
     flex-shrink:0;
   }
   @media (max-width:640px){
-    .hero-logo{height:150px;}
+    .hero-logo{height:180px;}
   }
   h1{
     font-family:'Josefin Sans', sans-serif;
@@ -216,6 +216,9 @@
     margin:0;
     font-weight:600;
   }
+  @media (max-width:640px){
+    .section-head{justify-content:center; text-align:center;}
+  }
 
   /* ---------- Services as legend cards ---------- */
   .legend-grid{
@@ -241,7 +244,6 @@
     transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
     position:relative;
   }
-  .legend-card--wide{grid-column:1 / -1;}
   .legend-card:hover{
     background:#fff;
     transform:translateY(-5px);
@@ -287,6 +289,9 @@
   }
   .legend-card .card-link-wrap{
     margin-top:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
   }
   .card-link{
     display:inline-flex;
@@ -624,7 +629,7 @@
     </div>
     <div class="cta-row">
       <a href="#contato" class="btn btn-primary">Solicitar orçamento →</a>
-      <a href="#projetos" class="btn btn-outline">Ver projetos</a>
+      <a href="projetos.html" class="btn btn-outline">Ver projetos</a>
       <a href="#sobre" class="btn btn-outline">Sobre mim</a>
       <a href="#contato" class="btn btn-outline">Contatos</a>
     </div>
@@ -640,20 +645,13 @@
           <span class="icon" style="--icon-color:var(--forest)">
             <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </span>
-          <h3>Mapas Temáticos</h3>
+          <h3>Mapas Temáticos e de Localização</h3>
         </div>
-        <p>Uso e ocupação do solo, cobertura vegetal, climáticos, demográficos, socioeconômicos e outros recortes analíticos do território.</p>
-        <div class="card-link-wrap"><a href="#projeto-tematico" class="card-link">Ver exemplo →</a></div>
-      </div>
-      <div class="legend-card reveal">
-        <div class="head">
-          <span class="icon" style="--icon-color:var(--water)">
-            <svg viewBox="0 0 24 24"><path d="M12 22s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </span>
-          <h3>Mapas de Localização</h3>
+        <p>Mapas de localização da sua área de estudo em diferentes escalas cartográficas, além de mapas temáticos com uso e ocupação do solo, cobertura vegetal, climáticos, demográficos, socioeconômicos e outros recortes analíticos do território.</p>
+        <div class="card-link-wrap">
+          <a href="#projeto-tematico" class="card-link">Ver exemplo temático →</a>
+          <a href="#projeto-localizacao" class="card-link">Ver exemplo de localização →</a>
         </div>
-        <p>Localização da sua área de estudo em diferentes escalas cartográficas.</p>
-        <div class="card-link-wrap"><a href="#projeto-localizacao" class="card-link">Ver exemplo →</a></div>
       </div>
       <div class="legend-card reveal">
         <div class="head">
@@ -693,7 +691,7 @@
         </div>
         <p>Desenvolvimento de plugins personalizados para QGIS, feitos sob medida para demandas específicas: automatização de rotinas, padronização de mapas e layouts, processamentos recorrentes e ferramentas próprias para o fluxo de trabalho da sua equipe.</p>
       </div>
-      <div class="legend-card legend-card--wide reveal">
+      <div class="legend-card reveal">
         <div class="head">
           <span class="icon" style="--icon-color:var(--pastagem)">
             <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="M8 11h8M8 15h5"/></svg>
