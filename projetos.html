@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projetos — Carlos Geógrafo</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="description" content="Produção de mapas temáticos, de localização, técnicos e interativos. Geoprocessamento e SIG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16232A;
+    --paper:#F5F2EA;
+    --paper-dim:#EAE5D6;
+    --forest:#3B7A57;
+    --urban:#1A1A1A;
+    --water:#255C43;
+    --sand:#BFD8B8;
+    --mangue:#1B4332;
+    --light-green:#7FBF9E;
+    --pastagem:#7C9A4F;
+    --line: rgba(22,35,42,0.35);
+    --line-soft: rgba(22,35,42,0.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg fill='none' stroke='%233B7A57' stroke-width='1' stroke-opacity='0.14'%3E%3Cpath d='M40,120 C80,60 180,40 240,90 C300,140 290,220 230,250 C170,280 90,260 60,200 C40,160 20,150 40,120 Z'/%3E%3Cpath d='M20,130 C70,50 200,20 270,80 C330,140 320,240 240,280 C160,320 60,290 20,220 C-10,160 -10,170 20,130 Z'/%3E%3Cpath d='M60,110 C90,80 160,70 200,100 C240,130 235,180 200,200 C165,220 110,210 85,180 C65,155 45,135 60,110 Z'/%3E%3Cpath d='M250,250 C270,230 310,230 330,255 C350,280 345,310 320,325 C295,340 265,330 255,305 C248,288 235,268 250,250 Z'/%3E%3Cpath d='M240,240 C265,215 320,210 345,240 C370,270 365,310 335,330 C305,350 260,340 245,305 C235,282 218,262 240,240 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat;
+    background-size:420px 420px;
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  /* ---------- Map-sheet frame ---------- */
+  .sheet-frame{
+    position:fixed;
+    inset:10px;
+    border:1.5px solid var(--ink);
+    pointer-events:none;
+    z-index:40;
+  }
+  .sheet-frame::before{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid var(--line);
+  }
+  .tick{
+    position:fixed;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.03em;
+    color:var(--ink);
+    background:var(--paper);
+    padding:2px 6px;
+    z-index:45;
+  }
+  .tick-tl{ top:2px; left:18px; }
+  .tick-tr{ top:2px; right:18px; }
+  .tick-bl{ bottom:2px; left:18px; }
+  .tick-br{ bottom:2px; right:18px; }
+
+  @media (max-width:640px){
+    .sheet-frame{inset:6px;}
+    .tick{font-size:8px;}
+  }
+
+  /* Offset page content for the fixed frame */
+  main{
+    padding-top:26px;
+  }
+
+  /* ---------- Hero / title block ---------- */
+  .hero{
+    max-width:1100px;
+    margin:0 auto;
+    padding:70px 32px 50px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--water);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--water);
+  }
+  .hero-title-row{
+    display:flex;
+    align-items:flex-start;
+    gap:22px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .hero-title-col{
+    display:flex;
+    flex-direction:column;
+  }
+  .hero-logo{
+    height:260px;
+    width:auto;
+    object-fit:contain;
+    border-radius:14px;
+    flex-shrink:0;
+  }
+  @media (max-width:640px){
+    .hero-logo{height:180px;}
+  }
+  h1{
+    font-family:'Josefin Sans', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.3rem, 5.5vw, 4rem);
+    line-height:1.04;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--light-green);
+  }
+  .hero-sub{
+    max-width:560px;
+    font-size:1.08rem;
+    line-height:1.6;
+    color:rgba(22,35,42,0.82);
+    margin-bottom:34px;
+  }
+  .hero-sub--right{
+    margin-top:18px;
+    margin-bottom:0;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:13px 22px;
+    text-decoration:none;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--paper);}
+  .btn-solid:hover{background:var(--forest); border-color:var(--forest);}
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+  .btn-primary{
+    background:var(--urban);
+    border-color:var(--urban);
+    color:var(--paper);
+    font-weight:600;
+    padding:15px 26px;
+    box-shadow:0 4px 0 rgba(22,35,42,0.18);
+  }
+  .btn-primary:hover{
+    background:var(--forest);
+    border-color:var(--forest);
+    transform:translateY(-1px);
+  }
+
+  /* Coordinate readout easter egg */
+  .coord-readout{
+    margin-top:44px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:rgba(22,35,42,0.55);
+    display:flex;
+    gap:24px;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section{
+    max-width:1100px;
+    margin:0 auto;
+    padding:60px 32px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:38px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:16px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.6rem;
+    margin:0;
+    font-weight:600;
+  }
+  @media (max-width:640px){
+    .section-head{justify-content:center; text-align:center;}
+  }
+
+  /* ---------- Services as legend cards ---------- */
+  .legend-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  @media (max-width:820px){
+    .legend-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:520px){
+    .legend-grid{grid-template-columns:1fr;}
+  }
+  .legend-card{
+    background:var(--paper);
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
+    position:relative;
+  }
+  .legend-card:hover{
+    background:#fff;
+    transform:translateY(-5px);
+    box-shadow:0 14px 28px rgba(22,35,42,0.14);
+    z-index:1;
+  }
+  .legend-card .head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .legend-card .icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:rgba(22,35,42,0.05);
+    transition:transform .2s ease;
+  }
+  .legend-card .icon svg{
+    width:20px;height:20px;
+    stroke:var(--icon-color, var(--ink));
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .legend-card:hover .icon{transform:scale(1.08) rotate(-4deg);}
+  .legend-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.02rem;
+    margin:0;
+    font-weight:600;
+  }
+  .legend-card p{
+    font-size:0.92rem;
+    line-height:1.55;
+    color:rgba(22,35,42,0.75);
+    margin:0 0 16px;
+  }
+  .legend-card .card-link-wrap{
+    margin-top:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .card-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink);
+    text-decoration:none;
+    border:1px solid var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .card-link:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- Projects ---------- */
+  .project{
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    margin-bottom:34px;
+    background:#fff;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .project:hover{
+    transform:translateY(-5px);
+    box-shadow:0 16px 32px rgba(22,35,42,0.16);
+  }
+  .project-media{
+    width:100%;
+    display:block;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:#0d1518;
+  }
+  .project-media img{
+    width:100%;
+    height:auto;
+    display:block;
+    transition:transform .4s ease;
+  }
+  .project:hover .project-media img{transform:scale(1.035);}
+  .project-media--compact{
+    background:var(--paper);
+    display:flex;
+    justify-content:center;
+    padding:24px;
+  }
+  .project-media--compact img{
+    width:auto;
+    max-width:100%;
+    max-height:420px;
+    height:auto;
+    display:block;
+  }
+  .project-media iframe{
+    width:100%;
+    height:520px;
+    border:0;
+    display:block;
+  }
+  @media (max-width:640px){
+    .project-media iframe{height:480px;}
+  }
+  .project-body{
+    padding:20px 24px 24px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .project-body h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.1rem;
+    margin:0 0 6px;
+  }
+  .project-body p{
+    margin:0;
+    font-size:0.9rem;
+    color:rgba(22,35,42,0.7);
+    max-width:480px;
+    line-height:1.5;
+  }
+  .project-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:rgba(22,35,42,0.55);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .tag-live{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--forest);
+    margin-bottom:10px;
+  }
+  .tag-live::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--forest);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  @media (max-width:760px){
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  .contact-info{
+    padding:34px;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .contact-info h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.2rem;
+    margin:0 0 14px;
+  }
+  .contact-info p{
+    font-size:0.92rem;
+    line-height:1.6;
+    color:rgba(245,242,234,0.75);
+    margin:0 0 22px;
+  }
+  .contact-line{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.88rem;
+    margin-bottom:12px;
+  }
+  .contact-line a{color:var(--paper); text-decoration:none; border-bottom:1px solid rgba(245,242,234,0.4);}
+  .contact-line .sw{width:9px;height:9px;background:var(--sand);flex-shrink:0;}
+
+  .btn-whatsapp{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#25D366;
+    color:#fff;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.88rem;
+    font-weight:600;
+    padding:12px 20px;
+    text-decoration:none;
+    border-radius:999px;
+    margin-top:6px;
+    margin-bottom:16px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn-whatsapp:hover{background:#1ebe5d; transform:translateY(-1px);}
+  .btn-whatsapp svg{flex-shrink:0;}
+
+  .form-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(22,35,42,0.6);
+    padding:26px 34px 0;
+    margin:0;
+  }
+
+  form{
+    padding:14px 34px 34px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:rgba(22,35,42,0.6);
+    margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:transparent;
+    padding:11px 12px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.94rem;
+    color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:100px;}
+  .field input:focus, .field textarea:focus{
+    outline:2px solid var(--water);
+    outline-offset:1px;
+  }
+  .submit-btn{
+    align-self:flex-start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:13px 26px;
+    background:var(--ink);
+    color:var(--paper);
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .submit-btn:hover{background:var(--forest); border-color:var(--forest);}
+
+  /* ---------- About / profile ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:40px;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:40px;
+    background:#fff;
+  }
+  @media (max-width:640px){
+    .about-grid{grid-template-columns:1fr; text-align:center; padding:30px 24px;}
+  }
+  .about-photo-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .about-photo{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--ink);
+    box-shadow:0 0 0 6px var(--paper), 0 0 0 7px var(--line-soft);
+  }
+  .about-text .eyebrow{margin-bottom:10px;}
+  .about-text h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem;
+    margin:0 0 14px;
+  }
+  .about-text p{
+    font-size:0.95rem;
+    line-height:1.65;
+    color:rgba(22,35,42,0.8);
+    margin:0 0 14px;
+    max-width:640px;
+  }
+  .about-text p:last-child{margin-bottom:0;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    max-width:1100px;
+    margin:0 auto;
+    padding:24px 32px 70px;
+  }
+  .footer-credit{
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:rgba(22,35,42,0.55);
+    padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+
+  a.back-to-top{
+    position:fixed;
+    bottom:28px;
+    right:28px;
+    z-index:45;
+    width:46px;height:46px;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    color:var(--ink);
+    transition:background .15s ease, color .15s ease;
+  }
+  a.back-to-top:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .reveal-stagger .reveal:nth-child(1){transition-delay:.02s;}
+  .reveal-stagger .reveal:nth-child(2){transition-delay:.08s;}
+  .reveal-stagger .reveal:nth-child(3){transition-delay:.14s;}
+  .reveal-stagger .reveal:nth-child(4){transition-delay:.20s;}
+  .reveal-stagger .reveal:nth-child(5){transition-delay:.26s;}
+  .reveal-stagger .reveal:nth-child(6){transition-delay:.32s;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="sheet-frame"></div>
+<div class="tick tick-tl">8.00°S</div>
+<div class="tick tick-tr">34.90°W</div>
+<div class="tick tick-bl">SIRGAS 2000</div>
+<div class="tick tick-br">PE · BR</div>
+
+<main id="top">
+
+  <div class="hero" style="padding-bottom:10px;">
+    <div class="cta-row">
+      <a href="index.html" class="btn btn-outline">← Voltar ao site</a>
+      <a href="index.html#contato" class="btn btn-primary">Solicitar orçamento →</a>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="section-head reveal">
+      <h2>Alguns dos meus Projetos! 🗺️</h2>
+    </div>
+
+    <div class="project reveal" id="projeto-interativo">
+      <div class="project-media">
+        <iframe src="assets/mapa_pernambuco_populacao_v2.html" loading="lazy" title="Mapa interativo de densidade populacional"></iframe>
+      </div>
+      <div class="project-body">
+        <div>
+          <span class="tag-live">mapa interativo — navegável</span>
+          <h3>Distribuição Espacial da População de Pernambuco</h3>
+          <p>Visualização interativa em Leaflet/Folium. Arraste, dê zoom e passe o cursor sobre as áreas para ver os valores da População de cada município.</p>
+        </div>
+        <div class="project-meta">
+          Fonte: Censo IBGE (2022) <br>Formato: Web
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal" id="projeto-tematico">
+      <div class="project-media project-media--compact">
+        <img src="assets/uso_ocupacao_solo.jpg" alt="Mapa de Uso e Ocupação do Solo do Brasil" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div>
+          <h3>Uso e Ocupação do Solo no Brasil</h3>
+          
+        </div>
+        <div class="project-meta">
+          Fontes: MapBiomas (2024), IBGE (2025)<br>Datum: SIRGAS 2000
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal" id="projeto-hipsometrico">
+      <div class="project-media project-media--compact">
+        <img src="assets/Mapa_Altitude.jpg" alt="Mapa Hipsométrico de áreas de interesse" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div>
+          <h3>Hipsometria de Áreas de Interesse no Recife-PE</h3>
+          
+        </div>
+        <div class="project-meta">
+          Fonte: IBGE (2025), ANA (2018) <br>Datum: SIRGAS 2000 <br>Zona 25S
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal" id="projeto-localizacao">
+      <div class="project-media project-media--compact">
+        <img src="assets/localizacao_recife.jpg" alt="Mapa de localização do município de Recife-PE" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div>
+          <h3>Localização do Município de Recife-PE</h3>
+          
+        </div>
+        <div class="project-meta">
+          Fonte: IBGE (2025)<br>Datum: SIRGAS 2000
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-credit">© 2026 Carlos Geógrafo - Todos os direitos reservados.</div>
+</footer>
+
+<a href="#top" class="back-to-top" aria-label="Voltar ao topo">↑</a>
+
+<script>
+  /* Mobile: reduz a legenda do mapa interativo (iframe do mesmo domínio) */
+  (function(){
+    var frame = document.querySelector('#projeto-interativo iframe');
+    if(!frame) return;
+    var css = '@media (max-width:640px){' +
+      '.legend,.info.legend,#legend,.legenda,[class*="legend"],[id*="legend"]{' +
+        'font-size:10px !important;line-height:1.25 !important;padding:5px 7px !important;' +
+        'max-width:46vw !important;max-height:34vh !important;overflow:auto !important;}' +
+      '.legend i,[class*="legend"] i{width:11px !important;height:11px !important;}' +
+      '[class*="legend"] h1,[class*="legend"] h2,[class*="legend"] h3,[class*="legend"] h4,[class*="legend"] strong{font-size:11px !important;margin:0 0 4px !important;}' +
+    '}';
+    function inject(){
+      try{
+        var doc = frame.contentDocument;
+        if(!doc || !doc.head || doc.getElementById('mobile-legend-fix')) return;
+        var st = doc.createElement('style');
+        st.id = 'mobile-legend-fix';
+        st.textContent = css;
+        doc.head.appendChild(st);
+      }catch(e){}
+    }
+    frame.addEventListener('load', inject);
+    inject();
+  })();
+</script>
+
+<script>
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    items.forEach(function(el){ observer.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
