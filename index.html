@@ -171,16 +171,16 @@
   .btn-solid:hover{background:var(--forest); border-color:var(--forest);}
   .btn-outline:hover{background:var(--ink); color:var(--paper);}
   .btn-primary{
-    background:var(--urban);
-    border-color:var(--urban);
+    background:var(--forest);
+    border-color:var(--forest);
     color:var(--paper);
     font-weight:600;
     padding:15px 26px;
     box-shadow:0 4px 0 rgba(22,35,42,0.18);
   }
   .btn-primary:hover{
-    background:var(--forest);
-    border-color:var(--forest);
+    background:var(--mangue);
+    border-color:var(--mangue);
     transform:translateY(-1px);
   }
 
@@ -604,6 +604,52 @@
     .reveal{opacity:1; transform:none; transition:none;}
   }
 
+
+  /* ---------- Menu de serviços (hover) + LinkedIn ---------- */
+  .nav-dropdown{position:relative; display:inline-flex;}
+  .nav-dropdown > .btn{cursor:pointer; background:transparent;}
+  .nav-dropdown .caret{font-size:0.7rem; transition:transform .2s ease;}
+  .dropdown-menu{
+    position:absolute;
+    top:100%;
+    left:0;
+    z-index:60;
+    min-width:270px;
+    padding-top:10px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-6px);
+    transition:opacity .18s ease, transform .18s ease, visibility .18s;
+  }
+  .dropdown-menu ul{
+    list-style:none;
+    margin:0;
+    padding:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 14px 30px rgba(22,35,42,0.16);
+  }
+  .dropdown-menu a{
+    display:block;
+    padding:10px 14px;
+    border-radius:10px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.9rem;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .dropdown-menu a:hover, .dropdown-menu a:focus{background:rgba(59,122,87,0.12); color:var(--mangue);}
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu,
+  .nav-dropdown.open .dropdown-menu{
+    opacity:1; visibility:visible; transform:translateY(0);
+  }
+  .nav-dropdown:hover .caret,
+  .nav-dropdown.open .caret{transform:rotate(180deg);}
+  .nav-dropdown:hover > .btn{background:var(--ink); color:var(--paper);}
+  .btn-linkedin svg{width:16px; height:16px; fill:currentColor;}
+  .btn-linkedin:hover{background:#0A66C2; border-color:#0A66C2; color:#fff;}
 </style>
 </head>
 <body>
@@ -628,10 +674,27 @@
       </div>
     </div>
     <div class="cta-row">
-      <a href="#contato" class="btn btn-primary">Solicitar orçamento →</a>
+      <a href="#contato" class="btn btn-primary">Solicitar proposta →</a>
+      <div class="nav-dropdown">
+        <button type="button" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">Serviços <span class="caret">▾</span></button>
+        <div class="dropdown-menu">
+          <ul>
+            <li><a href="#servico-tematicos-localizacao">Mapas Temáticos e de Localização</a></li>
+            <li><a href="#servico-fisicos">Mapas Físicos</a></li>
+            <li><a href="#servico-tecnicos">Mapas Técnicos</a></li>
+            <li><a href="#servico-interativos">Mapas Interativos</a></li>
+            <li><a href="#servico-plugins">Criação de Plugins para QGIS</a></li>
+            <li><a href="#servico-consultoria">Consultoria</a></li>
+          </ul>
+        </div>
+      </div>
       <a href="projetos.html" class="btn btn-outline">Ver projetos</a>
       <a href="#sobre" class="btn btn-outline">Sobre mim</a>
       <a href="#contato" class="btn btn-outline">Contatos</a>
+      <a href="https://www.linkedin.com/in/carlosalbertodeassis" target="_blank" rel="noopener" class="btn btn-outline btn-linkedin" aria-label="LinkedIn de Carlos Alberto">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
     </div>
   </div>
 
@@ -640,7 +703,7 @@
       <h2>Serviços Oferecidos! 👨🏼‍💻</h2>
     </div>
     <div class="legend-grid reveal-stagger">
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-tematicos-localizacao">
         <div class="head">
           <span class="icon" style="--icon-color:var(--forest)">
             <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -653,7 +716,7 @@
           <a href="#projeto-localizacao" class="card-link">Ver exemplo de localização →</a>
         </div>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-fisicos">
         <div class="head">
           <span class="icon" style="--icon-color:var(--urban)">
             <svg viewBox="0 0 24 24"><path d="M3 20h18L14 7l-3 5-2-3-6 11z"/></svg>
@@ -663,7 +726,7 @@
         <p>Mapas de Temperatura da Superfície Terrestre, Mapas Hipsométricos, Mapas de Declividade, Mapas Hidrográficos, entre outros produtos cartográficos para seus relatórios e laudos.</p>
         <div class="card-link-wrap"><a href="#projeto-hipsometrico" class="card-link">Ver exemplo →</a></div>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-tecnicos">
         <div class="head">
           <span class="icon" style="--icon-color:var(--forest)">
             <svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M13 7l4 4"/><path d="M6 14l2 2"/><path d="M9 11l2 2"/></svg>
@@ -672,7 +735,7 @@
         </div>
         <p>Mapas técnicos para estudos, relatórios e licenciamento ambiental: áreas de influência, restrições legais, APPs, unidades de conservação e outras camadas de apoio à decisão, seguindo padrões cartográficos profissionais.</p>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-interativos">
         <div class="head">
           <span class="icon" style="--icon-color:var(--sand)">
             <svg viewBox="0 0 24 24"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
@@ -682,7 +745,7 @@
         <p>Visualizações de webmapas navegáveis para explorar seus dados espaciais no navegador de maneira mais simples e objetiva!</p>
         <div class="card-link-wrap"><a href="#projeto-interativo" class="card-link">Ver exemplo →</a></div>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-plugins">
         <div class="head">
           <span class="icon" style="--icon-color:var(--mangue)">
             <svg viewBox="0 0 24 24"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"/><path d="M12 18v4"/></svg>
@@ -691,7 +754,7 @@
         </div>
         <p>Desenvolvimento de plugins personalizados para QGIS, feitos sob medida para demandas específicas: automatização de rotinas, padronização de mapas e layouts, processamentos recorrentes e ferramentas próprias para o fluxo de trabalho da sua equipe.</p>
       </div>
-      <div class="legend-card reveal">
+      <div class="legend-card reveal" id="servico-consultoria">
         <div class="head">
           <span class="icon" style="--icon-color:var(--pastagem)">
             <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="M8 11h8M8 15h5"/></svg>
@@ -888,6 +951,24 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     items.forEach(function(el){ observer.observe(el); });
+  })();
+</script>
+
+<script>
+  /* Menu de serviços: abre ao clicar (celular) e fecha ao escolher/clicar fora */
+  (function(){
+    var dd=document.querySelector('.nav-dropdown');
+    if(!dd) return;
+    var btn=dd.querySelector('button');
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=dd.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);
+    });
+    dd.querySelectorAll('.dropdown-menu a').forEach(function(a){
+      a.addEventListener('click',function(){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.blur(); });
+    });
+    document.addEventListener('click',function(){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
   })();
 </script>
 
