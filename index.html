@@ -34,6 +34,7 @@
 
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  section{scroll-margin-top:24px;}
   body{
     margin:0;
     background-color:var(--paper);
@@ -669,6 +670,14 @@
   }
   a.whatsapp-float:hover{background:#1ebe5d; transform:scale(1.07);}
   a.whatsapp-float svg{width:28px;height:28px;fill:#fff;}
+
+  /* ---------- Status do formulário ---------- */
+  .form-status{margin:0; font-size:0.9rem; line-height:1.5; display:none;}
+  .form-status.show{display:block;}
+  .form-status.ok{color:var(--forest);}
+  .form-status.err{color:#8a2d2d;}
+  .form-status a{color:inherit; font-weight:600;}
+  .submit-btn[disabled]{opacity:.6; cursor:wait;}
 </style>
 </head>
 <body>
@@ -897,7 +906,7 @@
       </div>
       <div>
         <p class="form-eyebrow">Envie um e-mail</p>
-        <form action="https://formsubmit.co/carlosalberto.geografo@gmail.com" method="POST">
+        <form id="contact-form" action="https://formsubmit.co/carlosalberto.geografo@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="Novo contato pelo portfólio">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -914,6 +923,7 @@
             <textarea id="msg" name="Mensagem" required placeholder="Descreva o projeto, a área de interesse e o prazo desejado."></textarea>
           </div>
           <button type="submit" class="submit-btn">Enviar mensagem →</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
@@ -991,6 +1001,86 @@
       a.addEventListener('click',function(){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.blur(); });
     });
     document.addEventListener('click',function(){ dd.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+  })();
+</script>
+
+<script>
+  /* Links internos (ex.: "Solicitar proposta" -> #contato): rola até a seção e corrige a posição
+     caso as imagens dos projetos terminem de carregar no meio do caminho e empurrem o conteúdo. */
+  (function(){
+    function goTo(id, smooth){
+      var el=document.getElementById(id);
+      if(!el) return false;
+      el.querySelectorAll('.reveal').forEach(function(r){ r.classList.add('in-view'); });
+      if(el.classList.contains('reveal')) el.classList.add('in-view');
+      el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+      [700,1400,2200].forEach(function(t){
+        setTimeout(function(){
+          if(Math.abs(el.getBoundingClientRect().top) > 30) el.scrollIntoView({behavior:'auto', block:'start'});
+        }, t);
+      });
+      return true;
+    }
+    document.addEventListener('click', function(e){
+      var a=e.target.closest('a[href^="#"]');
+      if(!a) return;
+      var id=a.getAttribute('href').slice(1);
+      if(!id || id==='top') return;
+      if(goTo(id, true)){ e.preventDefault(); history.pushState(null,'','#'+id); }
+    });
+    window.addEventListener('load', function(){
+      if(location.hash.length>1) goTo(location.hash.slice(1), false);
+    });
+  })();
+</script>
+
+<script>
+  /* Formulário de contato: envia sem sair da página. Se o serviço de envio (FormSubmit)
+     estiver fora do ar, abre o e-mail do visitante já preenchido, em vez da página de erro. */
+  (function(){
+    var form=document.getElementById('contact-form');
+    if(!form) return;
+    var DEST='carlosalberto.geografo@gmail.com';
+    var status=form.querySelector('.form-status');
+    var btn=form.querySelector('.submit-btn');
+    function show(msg,type){ status.className='form-status show '+type; status.innerHTML=msg; }
+    function mailtoLink(){
+      var nome=form.Nome.value, email=form.Email.value, msg=form.Mensagem.value;
+      var body='Nome: '+nome+'\nE-mail: '+email+'\n\n'+msg;
+      return 'mailto:'+DEST+'?subject='+encodeURIComponent('Novo contato pelo portfólio')+'&body='+encodeURIComponent(body);
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      btn.disabled=true; btn.textContent='Enviando...';
+      var ctrl=('AbortController' in window)? new AbortController() : null;
+      var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
+      fetch('https://formsubmit.co/ajax/'+DEST,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          _subject:'Novo contato pelo portfólio', _template:'table', _captcha:'false',
+          Nome:form.Nome.value, Email:form.Email.value, Mensagem:form.Mensagem.value
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).then(function(data){
+        if(data && (data.success===true || data.success==='true')){
+          show('Mensagem enviada! Retorno em breve. 🌿','ok');
+          form.reset();
+        } else { throw new Error('falha no envio'); }
+      }).catch(function(){
+        var link=mailtoLink();
+        show('O serviço de envio está fora do ar no momento. Abrimos o seu e-mail com a mensagem já preenchida. '+
+             'Se não abrir, <a href="'+link+'">clique aqui</a>, escreva para <a href="mailto:'+DEST+'">'+DEST+'</a> '+
+             'ou chame no <a href="https://wa.me/5581995985820" target="_blank" rel="noopener">WhatsApp</a>.','err');
+        window.location.href=link;
+      }).finally(function(){
+        clearTimeout(timer);
+        btn.disabled=false; btn.textContent='Enviar mensagem →';
+      });
+    });
   })();
 </script>
 
