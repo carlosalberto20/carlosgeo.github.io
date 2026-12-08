@@ -34,6 +34,7 @@
 
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
+  section{scroll-margin-top:24px;}
   body{
     margin:0;
     background-color:var(--paper);
@@ -763,6 +764,36 @@
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
     items.forEach(function(el){ observer.observe(el); });
+  })();
+</script>
+
+<script>
+  /* Links internos (ex.: "Solicitar proposta" -> #contato): rola até a seção e corrige a posição
+     caso as imagens dos projetos terminem de carregar no meio do caminho e empurrem o conteúdo. */
+  (function(){
+    function goTo(id, smooth){
+      var el=document.getElementById(id);
+      if(!el) return false;
+      el.querySelectorAll('.reveal').forEach(function(r){ r.classList.add('in-view'); });
+      if(el.classList.contains('reveal')) el.classList.add('in-view');
+      el.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block:'start'});
+      [700,1400,2200].forEach(function(t){
+        setTimeout(function(){
+          if(Math.abs(el.getBoundingClientRect().top) > 30) el.scrollIntoView({behavior:'auto', block:'start'});
+        }, t);
+      });
+      return true;
+    }
+    document.addEventListener('click', function(e){
+      var a=e.target.closest('a[href^="#"]');
+      if(!a) return;
+      var id=a.getAttribute('href').slice(1);
+      if(!id || id==='top') return;
+      if(goTo(id, true)){ e.preventDefault(); history.pushState(null,'','#'+id); }
+    });
+    window.addEventListener('load', function(){
+      if(location.hash.length>1) goTo(location.hash.slice(1), false);
+    });
   })();
 </script>
 
