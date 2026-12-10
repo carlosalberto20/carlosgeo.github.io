@@ -678,6 +678,7 @@
   .form-status.err{color:#8a2d2d;}
   .form-status a{color:inherit; font-weight:600;}
   .submit-btn[disabled]{opacity:.6; cursor:wait;}
+  .hp-field{display:none !important;}
 </style>
 </head>
 <body>
@@ -696,8 +697,8 @@
       <div class="hero-title-col">
         <h1>Mapas que <em>explicam<br>o território.</em></h1>
         <p class="hero-sub hero-sub--right">
-          Você é um pesquisador ou empresa que procura soluções espaciais com mapas profissionais? 
-          Se a resposta é sim, solicite contato comigo que vou te ajudar no que precisa! 
+          Você é pesquisador, profissional ou empresa que procura soluções espaciais com mapas? 
+          Se a resposta é sim, solicite contato comigo que vou te ajudar! 
         </p>
       </div>
     </div>
@@ -906,10 +907,11 @@
       </div>
       <div>
         <p class="form-eyebrow">Envie um e-mail</p>
-        <form id="contact-form" action="https://formsubmit.co/carlosalberto.geografo@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Novo contato pelo portfólio">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="d202c330-d730-43f8-83f1-68fff8fc073e">
+          <input type="hidden" name="subject" value="Novo contato pelo portfólio">
+          <input type="hidden" name="from_name" value="Site Carlos Geógrafo">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field">
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="Nome" required>
@@ -1035,7 +1037,7 @@
 </script>
 
 <script>
-  /* Formulário de contato: envia sem sair da página. Se o serviço de envio (FormSubmit)
+  /* Formulário de contato: envia sem sair da página. Se o serviço de envio (Web3Forms)
      estiver fora do ar, abre o e-mail do visitante já preenchido, em vez da página de erro. */
   (function(){
     var form=document.getElementById('contact-form');
@@ -1054,11 +1056,15 @@
       btn.disabled=true; btn.textContent='Enviando...';
       var ctrl=('AbortController' in window)? new AbortController() : null;
       var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
-      fetch('https://formsubmit.co/ajax/'+DEST,{
+      fetch('https://api.web3forms.com/submit',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body:JSON.stringify({
-          _subject:'Novo contato pelo portfólio', _template:'table', _captcha:'false',
+          access_key: form.access_key.value,
+          subject: 'Novo contato pelo portfólio - '+form.Nome.value,
+          from_name: 'Site Carlos Geógrafo',
+          replyto: form.Email.value,
+          botcheck: form.botcheck.checked,
           Nome:form.Nome.value, Email:form.Email.value, Mensagem:form.Mensagem.value
         }),
         signal: ctrl ? ctrl.signal : undefined
@@ -1066,13 +1072,13 @@
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
       }).then(function(data){
-        if(data && (data.success===true || data.success==='true')){
+        if(data && data.success===true){
           show('Mensagem enviada! Retorno em breve. 🌿','ok');
           form.reset();
         } else { throw new Error('falha no envio'); }
       }).catch(function(){
         var link=mailtoLink();
-        show('O serviço de envio está fora do ar no momento. Abrimos o seu e-mail com a mensagem já preenchida. '+
+        show('Não foi possível enviar pelo site agora. Abrimos o seu e-mail com a mensagem já preenchida. '+
              'Se não abrir, <a href="'+link+'">clique aqui</a>, escreva para <a href="mailto:'+DEST+'">'+DEST+'</a> '+
              'ou chame no <a href="https://wa.me/5581995985820" target="_blank" rel="noopener">WhatsApp</a>.','err');
         window.location.href=link;
