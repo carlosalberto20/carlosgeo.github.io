@@ -8,14 +8,24 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="description" content="Produção de mapas temáticos, de localização, técnicos e interativos. Geoprocessamento e SIG.">
+<link rel="canonical" href="https://carlosgeo.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Carlos Geógrafo">
+<meta property="og:title" content="Carlos Geógrafo | Mapas e Geoprocessamento em Recife-PE">
+<meta property="og:description" content="Produção de mapas temáticos, de localização, físicos, técnicos e interativos, plugins para QGIS e consultoria de geotecnologias. Recife-PE, atendimento remoto e local.">
+<meta property="og:url" content="https://carlosgeo.com.br/">
+<meta property="og:image" content="https://carlosgeo.com.br/assets/logo-full.jpg">
+<meta property="og:image:alt" content="Logo Carlos Alberto Geógrafo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Carlos Geógrafo | Mapas e Geoprocessamento em Recife-PE">
+<meta name="twitter:description" content="Produção de mapas temáticos, de localização, físicos, técnicos e interativos, plugins para QGIS e consultoria de geotecnologias. Recife-PE, atendimento remoto e local.">
+<meta name="twitter:image" content="https://carlosgeo.com.br/assets/logo-full.jpg">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#16232A;
@@ -141,7 +151,7 @@
   }
   h1 em{
     font-style:normal;
-    color:var(--light-green);
+    color:#4A8A69;
   }
   .hero-sub{
     max-width:560px;
@@ -150,7 +160,7 @@
     color:rgba(22,35,42,0.82);
     margin-bottom:34px;
   }
-  .hero-sub--right{
+  .hero-title-col .hero-sub{
     margin-top:18px;
     margin-bottom:0;
   }
@@ -168,8 +178,6 @@
     gap:8px;
     transition:background .15s ease, color .15s ease, transform .15s ease;
   }
-  .btn-solid{background:var(--ink); color:var(--paper);}
-  .btn-solid:hover{background:var(--forest); border-color:var(--forest);}
   .btn-outline:hover{background:var(--ink); color:var(--paper);}
   .btn-primary{
     background:var(--forest);
@@ -185,17 +193,6 @@
     transform:translateY(-1px);
   }
 
-  /* Coordinate readout easter egg */
-  .coord-readout{
-    margin-top:44px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.78rem;
-    color:rgba(22,35,42,0.55);
-    display:flex;
-    gap:24px;
-    border-top:1px dashed var(--line);
-    padding-top:14px;
-  }
 
   /* ---------- Section scaffolding ---------- */
   section{
@@ -278,7 +275,7 @@
   }
   .legend-card:hover .icon{transform:scale(1.08) rotate(-4deg);}
   .legend-card h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'IBM Plex Sans', sans-serif;
     font-size:1.02rem;
     margin:0;
     font-weight:600;
@@ -367,7 +364,7 @@
     flex-wrap:wrap;
   }
   .project-body h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'IBM Plex Sans', sans-serif;
     font-size:1.1rem;
     margin:0 0 6px;
   }
@@ -419,7 +416,7 @@
     color:var(--paper);
   }
   .contact-info h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'IBM Plex Sans', sans-serif;
     font-size:1.2rem;
     margin:0 0 14px;
   }
@@ -437,7 +434,7 @@
     font-size:0.88rem;
     margin-bottom:12px;
   }
-  .contact-line a{color:var(--paper); text-decoration:none; border-bottom:1px solid rgba(245,242,234,0.4);}
+  .contact-line a{color:var(--paper); text-decoration:none; border-bottom:1px solid rgba(245,242,234,0.4); overflow-wrap:anywhere;}
   .contact-line .sw{width:9px;height:9px;background:var(--sand);flex-shrink:0;}
 
   .btn-whatsapp{
@@ -541,7 +538,7 @@
   }
   .about-text .eyebrow{margin-bottom:10px;}
   .about-text h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'IBM Plex Sans', sans-serif;
     font-size:1.3rem;
     margin:0 0 14px;
   }
@@ -587,12 +584,12 @@
   a.back-to-top:hover{background:var(--ink); color:var(--paper);}
 
   /* ---------- Scroll reveal ---------- */
-  .reveal{
+  .js .reveal{
     opacity:0;
     transform:translateY(28px);
     transition:opacity .7s ease, transform .7s ease;
   }
-  .reveal.in-view{
+  .js .reveal.in-view{
     opacity:1;
     transform:translateY(0);
   }
@@ -603,7 +600,7 @@
   .reveal-stagger .reveal:nth-child(5){transition-delay:.26s;}
   .reveal-stagger .reveal:nth-child(6){transition-delay:.32s;}
   @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1; transform:none; transition:none;}
+    .js .reveal{opacity:1; transform:none; transition:none;}
   }
 
 
@@ -651,6 +648,36 @@
   .nav-dropdown.open .caret{transform:rotate(180deg);}
   .nav-dropdown:hover > .btn{background:var(--ink); color:var(--paper);}
   .btn-linkedin svg{width:16px; height:16px; fill:currentColor;}
+
+  /* ---------- Topo no celular: Solicitar proposta + Menu ---------- */
+  .menu-toggle{display:none; cursor:pointer; background:transparent;}
+  .cta-more{display:contents;}
+  @media (max-width:640px){
+    .cta-row{gap:10px;}
+    .menu-toggle{display:inline-flex;}
+    .btn-linkedin{padding:13px 15px;}
+    .btn-linkedin .btn-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+    .cta-more{
+      display:none;
+      order:10;
+      flex-basis:100%;
+      flex-direction:column;
+      gap:8px;
+      padding:10px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:0 12px 26px rgba(22,35,42,0.12);
+    }
+    .cta-more.open{display:flex;}
+    .cta-more .btn, .cta-more .nav-dropdown, .cta-more .nav-dropdown > .btn{width:100%; justify-content:center;}
+    .cta-more .dropdown-menu{position:static; padding-top:6px; display:none; opacity:1; visibility:visible; transform:none;}
+    .cta-more .nav-dropdown.open .dropdown-menu{display:block;}
+    .cta-more .dropdown-menu ul{box-shadow:none;}
+    a.whatsapp-float{width:50px; height:50px; right:18px; bottom:76px;}
+    a.whatsapp-float svg{width:26px; height:26px;}
+    a.back-to-top{right:20px; bottom:22px;}
+  }
   .btn-linkedin:hover{background:#0A66C2; border-color:#0A66C2; color:#fff;}
 
   /* ---------- WhatsApp flutuante ---------- */
@@ -696,7 +723,7 @@
       <img src="assets/logo-full.jpg" alt="Logo Carlos Alberto Geógrafo" class="hero-logo">
       <div class="hero-title-col">
         <h1>Mapas que <em>explicam<br>o território.</em></h1>
-        <p class="hero-sub hero-sub--right">
+        <p class="hero-sub">
           Você é pesquisador, profissional ou empresa que procura soluções espaciais com mapas? 
           Se a resposta é sim, solicite contato comigo que vou te ajudar! 
         </p>
@@ -704,25 +731,28 @@
     </div>
     <div class="cta-row">
       <a href="#contato" class="btn btn-primary">Solicitar proposta →</a>
-      <div class="nav-dropdown">
-        <button type="button" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">Serviços <span class="caret">▾</span></button>
-        <div class="dropdown-menu">
-          <ul>
-            <li><a href="#servico-tematicos-localizacao">Mapas Temáticos e de Localização</a></li>
-            <li><a href="#servico-fisicos">Mapas Físicos</a></li>
-            <li><a href="#servico-tecnicos">Mapas Técnicos</a></li>
-            <li><a href="#servico-interativos">Mapas Interativos</a></li>
-            <li><a href="#servico-plugins">Criação de Plugins para QGIS</a></li>
-            <li><a href="#servico-consultoria">Consultoria de Geotecnologias</a></li>
-          </ul>
+      <button type="button" class="btn btn-outline menu-toggle" aria-expanded="false" aria-controls="cta-more">Menu <span aria-hidden="true">☰</span></button>
+      <div class="cta-more" id="cta-more">
+        <div class="nav-dropdown">
+          <button type="button" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">Serviços <span class="caret">▾</span></button>
+          <div class="dropdown-menu">
+            <ul>
+              <li><a href="#servico-tematicos-localizacao">Mapas Temáticos e de Localização</a></li>
+              <li><a href="#servico-fisicos">Mapas Físicos</a></li>
+              <li><a href="#servico-tecnicos">Mapas Técnicos</a></li>
+              <li><a href="#servico-interativos">Mapas Interativos</a></li>
+              <li><a href="#servico-plugins">Criação de Plugins para QGIS</a></li>
+              <li><a href="#servico-consultoria">Consultoria de Geotecnologias</a></li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <a href="projetos.html" class="btn btn-outline">Ver projetos</a>
-      <a href="#sobre" class="btn btn-outline">Sobre mim</a>
-      <a href="#contato" class="btn btn-outline">Contatos</a>
+        <a href="projetos.html" class="btn btn-outline">Ver projetos</a>
+        <a href="#sobre" class="btn btn-outline">Sobre mim</a>
+        <a href="#contato" class="btn btn-outline">Contatos</a>
+        </div>
       <a href="https://www.linkedin.com/in/carlosalbertodeassis" target="_blank" rel="noopener" class="btn btn-outline btn-linkedin" aria-label="LinkedIn de Carlos Alberto">
         <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        LinkedIn
+        <span class="btn-label">LinkedIn</span>
       </a>
     </div>
   </div>
@@ -766,7 +796,7 @@
       </div>
       <div class="legend-card reveal" id="servico-interativos">
         <div class="head">
-          <span class="icon" style="--icon-color:var(--sand)">
+          <span class="icon" style="--icon-color:#5E8F7B">
             <svg viewBox="0 0 24 24"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
           </span>
           <h3>Mapas Interativos</h3>
@@ -785,7 +815,7 @@
       </div>
       <div class="legend-card reveal" id="servico-consultoria">
         <div class="head">
-          <span class="icon" style="--icon-color:var(--pastagem)">
+          <span class="icon" style="--icon-color:#6A8840">
             <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v2H9z"/><path d="M8 11h8M8 15h5"/></svg>
           </span>
           <h3>Consultoria de Geotecnologias</h3>
@@ -873,7 +903,7 @@
       <div class="about-text">
         <div class="eyebrow">Quem faz os mapas?</div>
         <h3>Opa gente, meu nome é Carlos Alberto! 🌍👋</h3>
-        <p>Geógrafo formado pela Universidade Federal de Pernambuco que trabalha na área de Geoprocessamento e Produção de Mapas há 4 anos.</p>
+        <p>Geógrafo formado pela Universidade Federal de Pernambuco que trabalha na área de Geoprocessamento e Produção de Mapas desde 2022.</p>
         <p>Atuei em projetos de Monitoramento Ambiental, Monitoramento Agrícola e Pesquisas da Climatologia Urbana.</p>
         <p>Meu propósito é usar todos os meus conhecimentos e experiências obtidos na minha trajetória profissional para apoiar profissionais, pesquisadores e empresas nos projetos que envolvem o meio ambiente, planejamento territorial e inteligência geográfica.</p>
         <p>O mundo das Geotecnologias é incrível. 🌐🤩</p>
@@ -902,6 +932,10 @@
         <div class="contact-line">
           <span class="sw"></span>
           <a href="https://www.instagram.com/carlos_geografo" target="_blank" rel="noopener noreferrer">@carlos_geografo</a>
+        </div>
+        <div class="contact-line">
+          <span class="sw"></span>
+          <a href="mailto:carlosalberto.geografo@gmail.com">carlosalberto.geografo@gmail.com</a>
         </div>
         <div class="contact-line"><span class="sw"></span><span>Recife, Pernambuco — atendimento remoto e local</span></div>
       </div>
@@ -934,7 +968,7 @@
 </main>
 
 <footer>
-  <div class="footer-credit">© 2026 Carlos Geógrafo - Todos os direitos reservados.</div>
+  <div class="footer-credit">© <span class="js-year">2026</span> Carlos Geógrafo - Todos os direitos reservados.</div>
 </footer>
 
 <a href="https://wa.me/5581995985820" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Fale comigo no WhatsApp">
@@ -1088,6 +1122,31 @@
       });
     });
   })();
+</script>
+
+<script>
+  /* Botão Menu do topo (celular) */
+  (function(){
+    var t=document.querySelector('.menu-toggle'), m=document.getElementById('cta-more');
+    if(!t||!m) return;
+    t.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=m.classList.toggle('open');
+      t.setAttribute('aria-expanded',open);
+    });
+    m.addEventListener('click',function(e){
+      var a=e.target.closest('a');
+      if(a){ m.classList.remove('open'); t.setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('click',function(e){
+      if(!m.contains(e.target)){ m.classList.remove('open'); t.setAttribute('aria-expanded','false'); }
+    });
+  })();
+</script>
+
+<script>
+  /* Ano do rodapé sempre atualizado */
+  document.querySelectorAll('.js-year').forEach(function(el){ el.textContent = new Date().getFullYear(); });
 </script>
 
 </body>
