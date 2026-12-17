@@ -222,18 +222,24 @@
   /* ---------- Services as legend cards ---------- */
   .legend-grid{
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    grid-template-columns:repeat(6, 1fr);
     gap:1px;
     background:var(--line-soft);
     border:1px solid var(--line-soft);
     border-radius:14px;
     overflow:hidden;
   }
+  /* 5 serviços: 3 na primeira linha, 2 mais largos na segunda */
+  .legend-grid > .legend-card{grid-column:span 2;}
+  .legend-grid > .legend-card:nth-child(n+4){grid-column:span 3;}
   @media (max-width:820px){
     .legend-grid{grid-template-columns:repeat(2, 1fr);}
+    .legend-grid > .legend-card, .legend-grid > .legend-card:nth-child(n+4){grid-column:span 1;}
+    .legend-grid > .legend-card:last-child:nth-child(odd){grid-column:1 / -1;}
   }
   @media (max-width:520px){
     .legend-grid{grid-template-columns:1fr;}
+    .legend-grid > .legend-card:last-child:nth-child(odd){grid-column:auto;}
   }
   .legend-card{
     background:var(--paper);
@@ -739,8 +745,7 @@
             <ul>
               <li><a href="#servico-tematicos-localizacao">Mapas Temáticos e de Localização</a></li>
               <li><a href="#servico-fisicos">Mapas Físicos</a></li>
-              <li><a href="#servico-tecnicos">Mapas Técnicos</a></li>
-              <li><a href="#servico-interativos">Mapas Interativos</a></li>
+                <li><a href="#servico-interativos">Mapas Interativos</a></li>
               <li><a href="#servico-plugins">Criação de Plugins para QGIS</a></li>
               <li><a href="#servico-consultoria">Consultoria de Geotecnologias</a></li>
             </ul>
@@ -785,15 +790,6 @@
         <p>Mapas de Temperatura da Superfície Terrestre, Mapas Hipsométricos, Mapas de Declividade, Mapas Hidrográficos, entre outros produtos cartográficos para seus relatórios e laudos.</p>
         <div class="card-link-wrap"><a href="#projeto-hipsometrico" class="card-link">Ver exemplo →</a></div>
       </div>
-      <div class="legend-card reveal" id="servico-tecnicos">
-        <div class="head">
-          <span class="icon" style="--icon-color:var(--forest)">
-            <svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M13 7l4 4"/><path d="M6 14l2 2"/><path d="M9 11l2 2"/></svg>
-          </span>
-          <h3>Mapas Técnicos</h3>
-        </div>
-        <p>Mapas técnicos para estudos, relatórios e licenciamento ambiental: áreas de influência, restrições legais, APPs, unidades de conservação e outras camadas de apoio à decisão, seguindo padrões cartográficos profissionais.</p>
-      </div>
       <div class="legend-card reveal" id="servico-interativos">
         <div class="head">
           <span class="icon" style="--icon-color:#5E8F7B">
@@ -820,7 +816,7 @@
           </span>
           <h3>Consultoria de Geotecnologias</h3>
         </div>
-        <p>Apoio a projetos ambientais e urbanos que envolvam Dados Espaciais, Geoprocessamento e Sensoriamento Remoto.</p>
+        <p>Apoio técnico a projetos ambientais e urbanos, com serviços de mapeamento, desenvolvimento de soluções em GIS e análises com Dados Espaciais, Geoprocessamento e Sensoriamento Remoto.</p>
       </div>
     </div>
   </section>
