@@ -229,12 +229,14 @@
     border-radius:14px;
     overflow:hidden;
   }
-  /* 5 serviços: 3 na primeira linha, 2 mais largos na segunda */
+  /* 6 serviços: 2 linhas de 3 (se a quantidade mudar, a última linha se ajusta) */
   .legend-grid > .legend-card{grid-column:span 2;}
-  .legend-grid > .legend-card:nth-child(n+4){grid-column:span 3;}
+  .legend-grid > .legend-card:last-child:nth-child(3n+2),
+  .legend-grid > .legend-card:nth-last-child(2):nth-child(3n+1){grid-column:span 3;}
+  .legend-grid > .legend-card:last-child:nth-child(3n+1){grid-column:1 / -1;}
   @media (max-width:820px){
     .legend-grid{grid-template-columns:repeat(2, 1fr);}
-    .legend-grid > .legend-card, .legend-grid > .legend-card:nth-child(n+4){grid-column:span 1;}
+    .legend-grid > .legend-card, .legend-grid > .legend-card:nth-child(n){grid-column:span 1;}
     .legend-grid > .legend-card:last-child:nth-child(odd){grid-column:1 / -1;}
   }
   @media (max-width:520px){
@@ -743,7 +745,8 @@
           <button type="button" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">Serviços <span class="caret">▾</span></button>
           <div class="dropdown-menu">
             <ul>
-              <li><a href="#servico-tematicos-localizacao">Mapas Temáticos e de Localização</a></li>
+              <li><a href="#servico-tematicos">Mapas Temáticos</a></li>
+            <li><a href="#servico-localizacao">Mapas de Localização</a></li>
               <li><a href="#servico-fisicos">Mapas Físicos</a></li>
                 <li><a href="#servico-interativos">Mapas Interativos</a></li>
               <li><a href="#servico-plugins">Criação de Plugins para QGIS</a></li>
@@ -767,18 +770,25 @@
       <h2>Serviços Oferecidos! 👨🏼‍💻</h2>
     </div>
     <div class="legend-grid reveal-stagger">
-      <div class="legend-card reveal" id="servico-tematicos-localizacao">
+      <div class="legend-card reveal" id="servico-tematicos">
         <div class="head">
           <span class="icon" style="--icon-color:var(--forest)">
             <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </span>
-          <h3>Mapas Temáticos e de Localização</h3>
+          <h3>Mapas Temáticos</h3>
         </div>
-        <p>Mapas de localização da sua área de estudo em diferentes escalas cartográficas, além de mapas temáticos com uso e ocupação do solo, cobertura vegetal, climáticos, demográficos, socioeconômicos e outros recortes analíticos do território.</p>
-        <div class="card-link-wrap">
-          <a href="#projeto-tematico" class="card-link">Ver exemplo temático →</a>
-          <a href="#projeto-localizacao" class="card-link">Ver exemplo de localização →</a>
+        <p>Uso e ocupação do solo, cobertura vegetal, climáticos, demográficos, socioeconômicos e outros recortes analíticos do território.</p>
+        <div class="card-link-wrap"><a href="#projeto-tematico" class="card-link">Ver exemplo →</a></div>
+      </div>
+      <div class="legend-card reveal" id="servico-localizacao">
+        <div class="head">
+          <span class="icon" style="--icon-color:var(--water)">
+            <svg viewBox="0 0 24 24"><path d="M12 22s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <h3>Mapas de Localização</h3>
         </div>
+        <p>Localização da sua área de estudo em diferentes escalas cartográficas, do contexto regional ao detalhe do terreno.</p>
+        <div class="card-link-wrap"><a href="#projeto-localizacao" class="card-link">Ver exemplo →</a></div>
       </div>
       <div class="legend-card reveal" id="servico-fisicos">
         <div class="head">
